@@ -1,0 +1,1 @@
+Checked 30 finite indexing cases and every nonzero Fourier frequency.

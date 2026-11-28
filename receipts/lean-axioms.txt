@@ -1,0 +1,2 @@
+'FractionalApproximationEntropy.selected_time_lt_horizon' depends on axioms: [propext]
+'FractionalApproximationEntropy.distinct_indices_have_distinct_residues' depends on axioms: [propext]

@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\title{A separation of lower and upper\\fractional approximation entropy}
+\author{DannyExperiments}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a single unitary operator and a singleton observable set whose lower fractional approximation entropy is zero and whose upper fractional approximation entropy is infinite for every exponent strictly between zero and one. This answers the question after Definition 3.2.21 of Hölz's dissertation.
+\end{abstract}
+\maketitle
+
+Let \(T\) be a unitary on a Hilbert space \(H\), and let \(O\) be a finite subset of \(H\). For \(\delta>0\), write \(a_n(T,O,\delta)\) for the minimum dimension of a linear subspace \(V\subseteq H\) with
+\[\operatorname{dist}(T^j f,V)<\delta \qquad(f\in O,\;0\le j<n).\]
+This minimum exists because the finite orbit segment spans a candidate subspace. Following Hölz \cite[pp.~73, 90--91]{holz}, the lower and upper fractional approximation entropies are
+\begin{align*}
+\underline h_\alpha(T,O)&=\sup_{\delta>0}\liminf_{n\to\infty}n^{-\alpha}a_n(T,O,\delta),\\
+\overline h_\alpha(T,O)&=\sup_{\delta>0}\limsup_{n\to\infty}n^{-\alpha}a_n(T,O,\delta)
+\qquad (0<\alpha<1).
+\end{align*}
+
+\begin{theorem}
+There is a unitary \(T\) on a complex separable Hilbert space with \(\underline h_\alpha(T,O)=0\) for every finite \(O\) and every \(0<\alpha<1\). A single unit vector \(f\) satisfies \(\overline h_\alpha(T,\{f\})=+\infty\) for every \(0<\alpha<1\).
+\end{theorem}
+
+\begin{proof}
+Set \(m_0=0\) and \(m_r=2^{r^2}\) for \(r\ge1\). In each block \(m_{r-1}<k\le m_r\), let \(\epsilon_k\) be independent fair bits if \(r\) is odd, and zero if \(r\) is even. Let \(\Omega\) be the product probability space of the free bits, put \(X=\sum_{k\ge1}2^{-k}\epsilon_k\), and define
+\[ H=L^2(\Omega;\mathbb C),\qquad Tg=e^{2\pi i X}g,\qquad f=1. \]
+The inverse is multiplication by the conjugate phase. The union of the finite-coordinate function spaces is dense in \(H\), so \(H\) is separable. Write \(m=m_{r-1}\), \(M=m_r\), and \(X_m=\sum_{k\le m}2^{-k}\epsilon_k\). For \(r\ge2\) we have \(m/M=2^{1-2r}\to0\).
+
+\paragraph{Even blocks.}
+Since the active block is zero, \(0\le X-X_m\le2^{-M}\). Fix a nonempty finite \(O\subset H\) and \(\delta>0\). For each \(g\in O\) choose a cylinder function \(u_g\) with \(\|g-u_g\|_2<\delta/3\). For sufficiently large even \(r\), all these functions depend on the first \(m\) digits. Let \(V_m\) be the space of functions of those digits, of dimension at most \(2^m\). For every \(g\in O\) the vector \(e^{2\pi i jX_m}u_g\) belongs to \(V_m\), and
+\[
+\|T^jg-e^{2\pi i jX_m}u_g\|_2
+\le \|g-u_g\|_2+2\pi j\,2^{-M}\|u_g\|_2.
+\]
+Take \(L=\max(1,\max_{g\in O}\|u_g\|_2)\), \(c=\min(1,\delta/(6\pi L))\), and \(n=\lfloor c2^M\rfloor\). For \(0\le j<n\), the right side is less than \(2\delta/3\). Eventually \(n\ge(c/2)2^M\), so
+\[
+0\le n^{-\alpha}a_n(T,O,\delta)
+\le (2/c)^\alpha 2^{m-\alpha M}\longrightarrow0 .
+\]
+The lower limit is zero for every tolerance. The empty set has approximation dimension zero at every horizon.
+
+\paragraph{Odd blocks.}
+Let \(D=2^{M-m}\) and \(n=2^M\). We have \(X=X_m+U/2^M+R\), where \(U\) is uniform on \(\{0,\ldots,D-1\}\) and independent of the pair \((X_m,R)\). Select the times \(2^m\ell\), \(0\le\ell<D\), all less than \(n\). The associated vectors \(v_\ell=T^{2^m\ell}1\) have unit norm. If \(\ell\ne\ell'\), then the inner product has a factor
+\[
+ \frac1D\sum_{u=0}^{D-1}e^{2\pi i(\ell-\ell')u/D}=0.
+\]
+They are therefore orthonormal. Fix \(0<\delta<1\). An orthogonal projection \(P\) onto any admissible \(d\)-dimensional subspace obeys \(\|Pv_\ell\|_2^2\ge 1-\delta^2\) by the Pythagorean identity. Summing over the selected vectors and applying Bessel's inequality to an orthonormal basis of the range gives
+\[ d\ge\sum_{\ell=0}^{D-1}\|Pv_\ell\|_2^2\ge D(1-\delta^2).\]
+Hence \(n^{-\alpha}a_n(T,\{1\},\delta)\ge (1-\delta^2)2^{(1-\alpha)M-m}\to+\infty\) along the odd endpoints. The same two endpoint sequences, with the even horizon rescaled for a given tolerance and set, work for each fixed \(\alpha\in(0,1)\).
+\end{proof}
+
+\paragraph{Relation to standard approximation entropy.}
+Subadditivity gives the equality of lower and upper limits at normalization \(n\) \cite[Proposition~7.13]{voiculescu}. The spectral law of the phase above is singular. At every even endpoint, it is supported on the image under \(x\mapsto e^{2\pi i x}\) of at most \(2^m\) intervals of length \(2^{-M}\), whose total lengths tend to zero. Each vector spectral measure is absolutely continuous with respect to that phase law. Consequently the standard operator approximation entropy is zero by the spectral formula of Hauser and Hölz \cite[Proposition~5.2]{hauser}. At the fractional scale the zero blocks give small orbit approximants and the free blocks give exact orthogonality at selected times. The statement concerns the general unitary setting of Definition 3.2.21.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
