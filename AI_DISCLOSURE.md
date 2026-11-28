@@ -1,5 +1,3 @@
-# AI contributions
+# AI assistance
 
-ChatGPT Astra 6.2 contributed to the catalog proof development. GPT-6.2 Sol independently reviewed the source and mathematical argument and prepared the reproducibility artifacts. The manuscript records the analytic argument. The Lean code verifies the two arithmetic lemmas identified in its scope note.
-
-DannyExperiments directed this work. ChatGPT Astra 6.2 performed the director review, and GPT-6.2 Sol assisted with the literature review and release preparation. The original handoff does not document a model for every discovery step. No AI system is proposed as an author.
+DannyExperiments directed the research and supplied the incoming proof packet. ChatGPT Astra 6.2 audited the mathematics and performed independent checks. GPT-6.2 Sol reviewed the literature and assisted with the manuscript, illustrated guide and release checks. The packet does not identify the originating model for each discovery step. DannyExperiments is the preferred citation author. No AI system is proposed as an author.
